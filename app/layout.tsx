@@ -6,19 +6,19 @@ import { Analytics } from "./components/analytics";
 
 export const metadata: Metadata = {
   title: {
-    default: "chronark.com",
-    template: "%s | chronark.com",
+    default: "Neel's Portfolio",
+    template: "%s | neelsoni.com",
   },
-  description: "Co-founder of unkey.dev and founder of planetfall.io",
+  description: "Cybersecurity and Threat Intelligence Graduate from the University of Guelph | OSDA Certified",
   openGraph: {
-    title: "chronark.com",
+    title: "neelsoni.com",
     description:
-      "Co-founder of unkey.dev and founder of planetfall.io",
-    url: "https://chronark.com",
-    siteName: "chronark.com",
+      "Cybersecurity and Threat Intelligence Graduate from the University of Guelph | OSDA Certified",
+    url: "https://neelsoni.com",
+    siteName: "Neel's Portfolio",
     images: [
       {
-        url: "https://chronark.com/og.png",
+        url: "/og.png",
         width: 1920,
         height: 1080,
       },
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: "Chronark",
+    title: "Neel's Portfolio",
     card: "summary_large_image",
   },
   icons: {

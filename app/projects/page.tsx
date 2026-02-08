@@ -4,25 +4,17 @@ import { allProjects } from "contentlayer/generated";
 import { Navigation } from "../components/nav";
 import { Card } from "../components/card";
 import { Article } from "./article";
-import { Redis } from "@upstash/redis";
-import { Eye } from "lucide-react";
+// import { Eye } from "lucide-react";
 
-const redis = Redis.fromEnv();
+// const redis = Redis.fromEnv();
 
 export const revalidate = 60;
 export default async function ProjectsPage() {
-  const views = (
-    await redis.mget<number[]>(
-      ...allProjects.map((p) => ["pageviews", "projects", p.slug].join(":")),
-    )
-  ).reduce((acc, v, i) => {
-    acc[allProjects[i].slug] = v ?? 0;
-    return acc;
-  }, {} as Record<string, number>);
+  const views = 1024;
 
-  const featured = allProjects.find((project) => project.slug === "unkey")!;
-  const top2 = allProjects.find((project) => project.slug === "planetfall")!;
-  const top3 = allProjects.find((project) => project.slug === "highstorm")!;
+  const featured = allProjects.find((project) => project.slug === "osda-cert")!;
+  const top2 = allProjects.find((project) => project.slug === "siem-threat-hunting")!;
+  const top3 = allProjects.find((project) => project.slug === "ai-privacy-framework")!;
   const sorted = allProjects
     .filter((p) => p.published)
     .filter(
@@ -46,7 +38,7 @@ export default async function ProjectsPage() {
             Projects
           </h2>
           <p className="mt-4 text-zinc-400">
-            Some of the projects are from work and some are on my own time.
+            Some of the projects are from graduate course and some are on my own time.
           </p>
         </div>
         <div className="w-full h-px bg-zinc-800" />
@@ -68,10 +60,10 @@ export default async function ProjectsPage() {
                     )}
                   </div>
                   <span className="flex items-center gap-1 text-xs text-zinc-500">
-                    <Eye className="w-4 h-4" />{" "}
+                    {/* <Eye className="w-4 h-4" />{" "}
                     {Intl.NumberFormat("en-US", { notation: "compact" }).format(
                       views[featured.slug] ?? 0,
-                    )}
+                    )} */}
                   </span>
                 </div>
 
